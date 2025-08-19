@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>競界有限公司｜流行服飾・日用品・家飾品</title>
   <meta name="description" content="競界有限公司｜販售流行服飾、日用品、家飾品。安全結帳、快速出貨。" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#111827" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;          /* 白色背景 */
+      --bg: #ffffff;          /* 深色背景 */
       --panel: #f9fafb;       /* 面板 */
       --panel-2: #f3f4f6;     /* 次級面板 */
       --text: #111827;        /* 主要文字 */
@@ -21,51 +21,51 @@
       --ok: #10b981;
       --warn: #f59e0b;
       --danger: #ef4444;
-      --ring: rgba(124, 58, 237, 0.25);
-      --card: #ffffff;
-      --shadow: 0 10px 24px rgba(17,24,39,0.06);
+      --ring: rgba(124, 58, 237, 0.5);
+      --card: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      --shadow: 0 10px 30px rgba(0,0,0,0.45);
       --radius: 16px;
     }
     * { box-sizing: border-box; }
     html, body { height: 100%; }
-    body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans CJK TC, 'PingFang TC', 'Microsoft JhengHei', Arial, sans-serif; background: var(--bg); color: var(--text); }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans CJK TC, 'PingFang TC', 'Microsoft JhengHei', Arial, sans-serif; background: radial-gradient(1200px 800px at 70% -10%, rgba(124,58,237,.2), transparent 55%), var(--bg); color: var(--text); }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
     /* Header */
-    header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); background: rgba(255,255,255,0.8); border-bottom: 1px solid #e5e7eb; }
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.2) blur(10px); background: rgba(11, 15, 20, 0.75); border-bottom: 1px solid rgba(255,255,255,0.06); }
     .nav { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 16px; padding: 14px 0; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
-    .brand .logo { width: 36px; height: 36px; border-radius: 10px; background: var(--brand); color: #fff; display:flex; align-items:center; justify-content:center; font-size: 18px; }
-    .brand small { display:block; font-weight: 500; color: var(--muted); }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .5px; }
+    .brand .logo { width: 36px; height: 36px; border-radius: 10px; background: radial-gradient(120% 120% at 70% 20%, var(--brand), var(--panel)); box-shadow: var(--shadow); display:flex; align-items:center; justify-content:center; font-size: 18px; }
+    .brand small { display:block; font-weight: 500; color: var(--muted); letter-spacing: 0; }
 
     /* Search + Tabs */
     .actions { display: flex; align-items: center; gap: 12px; }
     .search { position: relative; flex: 1; }
-    .search input { width: 100%; padding: 12px 40px; border: 1px solid #d1d5db; background: #fff; color: var(--text); border-radius: 999px; outline: none; transition: .2s; }
-    .search input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--ring); }
-    .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: .6; }
+    .search input { width: 100%; padding: 12px 40px 12px 40px; border: 1px solid rgba(255,255,255,0.08); background: var(--panel); color: var(--text); border-radius: 999px; outline: none; transition: .2s border, .2s box-shadow; }
+    .search input:focus { border-color: var(--brand); box-shadow: 0 0 0 4px var(--ring); }
+    .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: .7; }
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab { padding: 8px 12px; background: #fff; border: 1px solid #d1d5db; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--muted); }
-    .tab.active { color: #fff; background: var(--brand); border-color: var(--brand); }
+    .tab { padding: 8px 12px; background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 14px; transition: .15s; color: var(--muted); }
+    .tab.active { color: #fff; background: linear-gradient(180deg, rgba(124, 58, 237, 0.25), rgba(124, 58, 237, 0.05)); border-color: rgba(124,58,237, .6); }
 
-    .cart-btn { position: relative; display:flex; align-items:center; gap:10px; padding: 10px 14px; border-radius: 999px; background: #fff; border: 1px solid #d1d5db; cursor: pointer; }
-    .cart-count { position: absolute; right: 6px; top: -6px; background: var(--brand); color: white; font-weight: 700; font-size: 12px; padding: 2px 6px; border-radius: 999px; box-shadow: 0 4px 10px rgba(124,58,237,.35); }
+    .cart-btn { position: relative; display:flex; align-items:center; gap:10px; padding: 10px 14px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); cursor: pointer; }
+    .cart-count { position: absolute; right: 6px; top: -6px; background: var(--brand); color: white; font-weight: 700; font-size: 12px; padding: 2px 6px; border-radius: 999px; box-shadow: 0 6px 16px rgba(124,58,237,.45); }
 
     /* Hero */
     .hero { padding: 48px 0 24px; display:grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: stretch; }
-    .hero .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); position: relative; }
+    .hero .panel { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); position: relative; }
     .hero .panel .content { padding: 28px; }
-    .badge { display:inline-flex; align-items:center; gap:8px; padding: 6px 10px; border-radius: 999px; background: rgba(16,185,129,.1); color: #047857; border: 1px solid rgba(16,185,129,.2); font-weight: 600; }
-    .hero h1 { margin: 10px 0 8px; font-size: clamp(24px, 4vw, 40px); }
+    .badge { display:inline-flex; align-items:center; gap:8px; padding: 6px 10px; border-radius: 999px; background: rgba(16,185,129,.12); color: #b7f7de; border: 1px solid rgba(16,185,129,.3); font-weight: 600; }
+    .hero h1 { margin: 10px 0 8px; font-size: clamp(24px, 4vw, 40px); letter-spacing: .2px; }
     .hero p { margin: 0; color: var(--muted); max-width: 60ch; }
     .cta { margin-top: 16px; display:flex; gap:12px; flex-wrap: wrap; }
-    .btn { appearance:none; border: none; padding: 12px 18px; border-radius: 14px; font-weight: 700; cursor: pointer; background: var(--brand); color: white; }
-    .btn:hover{ opacity:.95 }
-    .btn.ghost { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+    .btn { appearance: none; border: 0; padding: 12px 18px; border-radius: 14px; font-weight: 700; cursor: pointer; background: var(--brand); color: white; box-shadow: 0 8px 20px rgba(124,58,237,.35); transition: .15s transform, .15s box-shadow; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(124,58,237,.45); }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.12); box-shadow: none; }
 
-    /* Products */
+    /* Grid */
     .section-title { display:flex; align-items:baseline; justify-content:space-between; gap: 12px; margin: 24px 0 12px; }
     .section-title h2 { margin: 0; font-size: 22px; }
     .grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
@@ -73,48 +73,48 @@
     @media (max-width: 800px) { .nav { grid-template-columns: 1fr auto; grid-auto-rows: auto; } .actions { grid-column: 1 / -1; } .hero { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
     @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
 
-    .card { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: .2s transform; }
+    .card { position: relative; background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: .2s transform; }
     .card:hover { transform: translateY(-3px); }
-    .card .media { aspect-ratio: 1/1; background: #f3f4f6; overflow: hidden; }
+    .card .media { aspect-ratio: 1/1; background: #0c121a; overflow: hidden; }
     .card .media img { width: 100%; height: 100%; object-fit: cover; display:block; }
     .card .body { padding: 14px; }
     .card h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: .2px; }
-    .price { font-weight: 700; color: var(--brand); }
+    .price { font-weight: 700; color: #fff; }
     .meta { color: var(--muted); font-size: 13px; }
     .add { width: 100%; margin-top: 10px; }
 
     /* Cart Panel */
-    .cart { position: fixed; right: 0; top: 0; height: 100dvh; width: min(420px, 100%); background: #fff; border-left:1px solid #e5e7eb; box-shadow: var(--shadow); transform: translateX(100%); transition: .25s transform; z-index: 60; display:flex; flex-direction:column; }
+    .cart { position: fixed; right: 0; top: 0; height: 100dvh; width: min(420px, 100%); background: var(--panel-2); border-left:1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow); transform: translateX(100%); transition: .25s transform; z-index: 60; display:flex; flex-direction:column; }
     .cart.open { transform: translateX(0); }
-    .cart header { position: sticky; inset: 0 0 auto 0; background: #fff; border-bottom: 1px solid #e5e7eb; padding: 16px; display:flex; align-items:center; justify-content:space-between; }
+    .cart header { position: sticky; inset: 0 0 auto 0; background: transparent; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 16px; display:flex; align-items:center; justify-content:space-between; }
     .cart header h3 { margin:0; }
     .cart .list { flex:1; overflow: auto; padding: 12px 16px; display:flex; flex-direction: column; gap: 12px; }
-    .cart .item { display:grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items:center; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 8px; }
+    .cart .item { display:grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items:center; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 8px; }
     .cart .item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
     .cart .qty { display:flex; align-items:center; gap: 6px; }
-    .icon-btn { background: transparent; border: 1px solid #d1d5db; color:#111827; width: 28px; height: 28px; border-radius: 8px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
-    .cart footer { border-top: 1px solid #e5e7eb; padding: 12px 16px; display:grid; gap: 12px; background:#fff }
+    .icon-btn { background: transparent; border: 1px solid rgba(255,255,255,0.2); color:#fff; width: 28px; height: 28px; border-radius: 8px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+    .cart footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 12px 16px; display:grid; gap: 12px; }
     .cart .row { display:flex; justify-content:space-between; color: var(--muted); }
     .notice { font-size: 12px; color: var(--muted); }
 
     /* Drawer Overlay */
-    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: .2s; z-index: 55; }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); opacity: 0; pointer-events: none; transition: .2s; z-index: 55; }
     .overlay.show { opacity: 1; pointer-events: all; }
 
     /* Checkout Modal */
     .modal { position: fixed; inset: 0; display: grid; place-items: center; z-index: 70; padding: 20px; }
-    .modal .dialog { width: min(680px, 100%); background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
-    .modal header { padding: 16px 18px; border-bottom: 1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; }
+    .modal .dialog { width: min(680px, 100%); background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+    .modal header { padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:space-between; }
     .modal .content { padding: 18px; display:grid; gap: 12px; }
     .form { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .form .col-2 { grid-column: span 2; }
     .field { display:grid; gap: 6px; }
     .field label { color: var(--muted); font-size: 13px; }
-    .field input, .field textarea, .field select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #d1d5db; background: #fff; color: var(--text); outline: none; }
+    .field input, .field textarea, .field select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: #0c121a; color: #fff; outline: none; }
     .modal .actions { display:flex; gap: 10px; justify-content:flex-end; padding: 0 18px 18px 18px; }
 
     /* Footer */
-    footer { margin-top: 28px; padding: 28px 0; background: #f9fafb; border-top: 1px solid #e5e7eb; }
+    footer { margin-top: 28px; padding: 28px 0; background: rgba(255,255,255,0.03); border-top: 1px solid rgba(255,255,255,0.06); }
     footer .cols { display:grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; }
     footer small, footer p { color: var(--muted); }
     @media (max-width: 800px) { footer .cols { grid-template-columns: 1fr; } }
@@ -165,12 +165,12 @@
           </div>
         </div>
         <picture>
-          <img src="https://picsum.photos/seed/hero1/1200/700" alt="簡約時尚與居家風格拼貼" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1600&auto=format&fit=crop" alt="簡約時尚與居家風格拼貼" loading="lazy" />
         </picture>
       </div>
       <div class="panel">
         <picture>
-          <img src="https://picsum.photos/seed/hero2/1200/700" alt="家飾與日用品氛圍照" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?q=80&w=1600&auto=format&fit=crop" alt="家飾與日用品氛圍照" loading="lazy" />
         </picture>
       </div>
     </section>
@@ -199,7 +199,7 @@
       <div class="row"><span>運費 <span class="notice">（滿 $1,000 免運）</span></span><strong id="shippingFee">$0</strong></div>
       <div class="row"><span>應付金額</span><strong id="grandTotal">$0</strong></div>
       <button class="btn" id="checkoutBtn">前往結帳</button>
-      <small class="notice"></small>
+      <small class="notice">＊</small>
     </footer>
   </aside>
 
@@ -218,13 +218,13 @@
           <div class="field col-2"><label for="address">收件地址</label><input id="address" required placeholder="城市區路段門牌樓層" /></div>
           <div class="field"><label for="payment">付款方式</label>
             <select id="payment" required>
-              <option value="信用卡">信用卡(尚未啟用勿點選)</option>
+              <option value="信用卡">信用卡</option>
               <option value="貨到付款">貨到付款</option>
               <option value="銀行轉帳">銀行轉帳</option>
             </select>
           </div>
           <div class="field"><label for="note">訂單備註</label><textarea id="note" rows="2" placeholder="配送時段、其他需求…"></textarea></div>
-          <div class="col-2" id="orderPreview" style="background: #f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:12px; font-size:14px"></div>
+          <div class="col-2" id="orderPreview" style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:12px; font-size:14px"></div>
         </form>
       </div>
       <div class="actions">
@@ -244,7 +244,7 @@
         <h4>公司資訊</h4>
         <small>公司名稱：競界有限公司</small><br>
         <small>統一編號：60773118</small><br>
-        <small>客服信箱：service@jingjie.le.com<br></small>
+        <small>客服信箱：service@jingjie.com<br>。</small>
       </div>
       <div>
         <h4>購物說明</h4>
@@ -254,33 +254,33 @@
   </footer>
 
   <script>
-    // ==== Product Data (20 items) with reliable placeholder images ====
+    // ==== Product Data (20 items) ====
     const PRODUCTS = [
       // 流行服飾 (8)
-      {id: 'A01', name: 'Oversize 素面T恤（白）', price: 590, cat: '流行服飾', img: 'https://picsum.photos/seed/a01/800', desc: '親膚棉料、寬鬆版型，四季皆宜。'},
-      {id: 'A02', name: '高腰直筒牛仔褲', price: 1280, cat: '流行服飾', img: 'https://picsum.photos/seed/a02/800', desc: '修飾腿型、經典百搭。'},
-      {id: 'A03', name: '針織開襟外套', price: 980, cat: '流行服飾', img: 'https://picsum.photos/seed/a03/800', desc: '柔軟不刺膚，秋冬必備。'},
-      {id: 'A04', name: '運動機能短褲', price: 490, cat: '流行服飾', img: 'https://picsum.photos/seed/a04/800', desc: '快乾布料，運動休閒皆宜。'},
-      {id: 'A05', name: '無痕軟鋼圈內衣', price: 680, cat: '流行服飾', img: 'https://picsum.photos/seed/a05/800', desc: '穩定支撐、舒適貼合。'},
-      {id: 'A06', name: '素色襯衫', price: 790, cat: '流行服飾', img: 'https://picsum.photos/seed/a06/800', desc: '上班、休閒皆能輕鬆駕馭。'},
-      {id: 'A07', name: '棉質短襪 (3入)', price: 199, cat: '流行服飾', img: 'https://picsum.photos/seed/a07/800', desc: '透氣吸汗、耐穿好洗。'},
-      {id: 'A08', name: '防風連帽外套', price: 1580, cat: '流行服飾', img: 'https://picsum.photos/seed/a08/800', desc: '輕量抗風、簡約有型。'},
+      {id: 'A01', name: 'Oversize 素面T恤（白）', price: 590, cat: '流行服飾', img: 'https://source.unsplash.com/600x600/?tshirt,white', desc: '親膚棉料、寬鬆版型，四季皆宜。'},
+      {id: 'A02', name: '高腰直筒牛仔褲', price: 1280, cat: '流行服飾', img: 'https://source.unsplash.com/600x600/?jeans,denim', desc: '修飾腿型、經典百搭。'},
+      {id: 'A03', name: '針織開襟外套', price: 980, cat: '流行服飾', img: 'https://source.unsplash.com/600x600/?cardigan,knitwear', desc: '柔軟不刺膚，秋冬必備。'},
+      {id: 'A04', name: '運動機能短褲', price: 490, cat: '流行服飾', img: 'https://source.unsplash.com/600x600/?shorts,sportswear', desc: '快乾布料，運動休閒皆宜。'},
+      {id: 'A05', name: '無痕軟鋼圈內衣', price: 680, cat: '流行服飾', img: 'https://source.unsplash.com/600x600/?lingerie,bra', desc: '穩定支撐、舒適貼合。'},
+      {id: 'A06', name: '素色襯衫', price: 790, cat: '流行服飾', img: 'https://source.unsplash.com/600x600/?shirt,white', desc: '上班、休閒皆能輕鬆駕馭。'},
+      {id: 'A07', name: '棉質短襪 (3入)', price: 199, cat: '流行服飾', img: 'https://source.unsplash.com/600x600/?socks,cotton', desc: '透氣吸汗、耐穿好洗。'},
+      {id: 'A08', name: '防風連帽外套', price: 1580, cat: '流行服飾', img: 'https://source.unsplash.com/600x600/?windbreaker,jacket', desc: '輕量抗風、簡約有型。'},
 
       // 日用品 (6)
-      {id: 'B01', name: '不鏽鋼保溫杯 500ml', price: 450, cat: '日用品', img: 'https://picsum.photos/seed/b01/800', desc: '一杯多用，保冰保溫。'},
-      {id: 'B02', name: '抗菌洗手露 500ml', price: 180, cat: '日用品', img: 'https://picsum.photos/seed/b02/800', desc: '溫和配方，守護雙手健康。'},
-      {id: 'B03', name: '除濕包 (6入)', price: 120, cat: '日用品', img: 'https://picsum.photos/seed/b03/800', desc: '衣櫃防潮、居家清新。'},
-      {id: 'B04', name: '矽膠保鮮袋 (2入)', price: 299, cat: '日用品', img: 'https://picsum.photos/seed/b04/800', desc: '重複使用、環保便利。'},
-      {id: 'B05', name: '折疊收納箱', price: 350, cat: '日用品', img: 'https://picsum.photos/seed/b05/800', desc: '穩固耐裝、可折疊好收。'},
-      {id: 'B06', name: '植萃洗衣精 2L', price: 320, cat: '日用品', img: 'https://picsum.photos/seed/b06/800', desc: '低敏無螢光劑，清新淡香。'},
+      {id: 'B01', name: '不鏽鋼保溫杯 500ml', price: 450, cat: '日用品', img: 'https://source.unsplash.com/600x600/?tumbler,thermos', desc: '一杯多用，保冰保溫。'},
+      {id: 'B02', name: '抗菌洗手露 500ml', price: 180, cat: '日用品', img: 'https://source.unsplash.com/600x600/?handwash,soap', desc: '溫和配方，守護雙手健康。'},
+      {id: 'B03', name: '除濕包 (6入)', price: 120, cat: '日用品', img: 'https://source.unsplash.com/600x600/?dehumidifier,bags', desc: '衣櫃防潮、居家清新。'},
+      {id: 'B04', name: '矽膠保鮮袋 (2入)', price: 299, cat: '日用品', img: 'https://source.unsplash.com/600x600/?silicone,bag,food', desc: '重複使用、環保便利。'},
+      {id: 'B05', name: '折疊收納箱', price: 350, cat: '日用品', img: 'https://source.unsplash.com/600x600/?storage,box', desc: '穩固耐裝、可折疊好收。'},
+      {id: 'B06', name: '植萃洗衣精 2L', price: 320, cat: '日用品', img: 'https://source.unsplash.com/600x600/?detergent,laundry', desc: '低敏無螢光劑，清新淡香。'},
 
       // 家飾品 (6)
-      {id: 'C01', name: '北歐風抱枕 45×45cm', price: 380, cat: '家飾品', img: 'https://picsum.photos/seed/c01/800', desc: '柔軟好靠，空間瞬間升級。'},
-      {id: 'C02', name: '玻璃藤條擴香 100ml', price: 520, cat: '家飾品', img: 'https://picsum.photos/seed/c02/800', desc: '香氛療癒、放鬆心情。'},
-      {id: 'C03', name: '乾燥花小束', price: 260, cat: '家飾品', img: 'https://picsum.photos/seed/c03/800', desc: '溫柔色調、點綴生活。'},
-      {id: 'C04', name: '極簡掛鐘', price: 680, cat: '家飾品', img: 'https://picsum.photos/seed/c04/800', desc: '靜音掃秒、簡約百搭。'},
-      {id: 'C05', name: '原木收納盤', price: 420, cat: '家飾品', img: 'https://picsum.photos/seed/c05/800', desc: '自然紋理、展現品味。'},
-      {id: 'C06', name: '棉麻窗簾（單片）', price: 1280, cat: '家飾品', img: 'https://picsum.photos/seed/c06/800', desc: '高遮蔽、手感清爽。'},
+      {id: 'C01', name: '北歐風抱枕 45×45cm', price: 380, cat: '家飾品', img: 'https://source.unsplash.com/600x600/?pillow,cushion', desc: '柔軟好靠，空間瞬間升級。'},
+      {id: 'C02', name: '玻璃藤條擴香 100ml', price: 520, cat: '家飾品', img: 'https://source.unsplash.com/600x600/?diffuser,aroma', desc: '香氛療癒、放鬆心情。'},
+      {id: 'C03', name: '乾燥花小束', price: 260, cat: '家飾品', img: 'https://source.unsplash.com/600x600/?dried,flowers', desc: '溫柔色調、點綴生活。'},
+      {id: 'C04', name: '極簡掛鐘', price: 680, cat: '家飾品', img: 'https://source.unsplash.com/600x600/?wall,clock', desc: '靜音掃秒、簡約百搭。'},
+      {id: 'C05', name: '原木收納盤', price: 420, cat: '家飾品', img: 'https://source.unsplash.com/600x600/?wooden,tray', desc: '自然紋理、展現品味。'},
+      {id: 'C06', name: '棉麻窗簾（單片）', price: 1280, cat: '家飾品', img: 'https://source.unsplash.com/600x600/?curtain,linen', desc: '高遮蔽、手感清爽。'},
     ];
 
     // ==== State ====
@@ -353,7 +353,7 @@
     function cardHTML(p) {
       return `
         <article class="card" aria-label="${escapeHTML(p.name)}">
-          <div class="media"><img src="${p.img}" alt="${escapeHTML(p.name)} 圖片" loading="lazy"></div>
+          <div class="media"><img src="${p.img}" alt="${escapeHTML(p.name)} 圖片"></div>
           <div class="body">
             <h3>${escapeHTML(p.name)}</h3>
             <div class="meta">${p.cat}</div>
@@ -439,7 +439,7 @@
       orderPreview.innerHTML = `
         <strong>訂單明細</strong><br>
         ${lines.join('<br>') || '目前無商品'}
-        <hr style="border-color:#e5e7eb">
+        <hr style="border-color:rgba(255,255,255,0.08)">
         小計 $${format(sub)}　|　運費 $${format(ship)}　|　總計 $${format(total)}`;
     }
 
@@ -503,7 +503,7 @@
 `小計：$${format(order.sub)}   運費：$${format(order.ship)}`,
 `總計（TWD）：$${format(order.total)}`,
 `=======================================================`,
-`
+`。`,
 `=======================================================`];
       return lines.join('\n');
     }
